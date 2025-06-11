@@ -1521,6 +1521,7 @@ dependencies = [
     { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "click", version = "8.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "requests" },
+    { name = "tomlkit" },
 ]
 
 [package.optional-dependencies]
@@ -1551,6 +1552,7 @@ requires-dist = [
     { name = "click", specifier = ">=8.1.8" },
     { name = "requests", specifier = ">=2.32.4" },
     { name = "rich", marker = "extra == 'rich'", specifier = ">=13.0.0" },
+    { name = "tomlkit", specifier = ">=0.13.3" },
 ]
 provides-extras = ["rich"]
 
