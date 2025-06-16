@@ -3,6 +3,7 @@ from __future__ import annotations
 import click
 
 from . import __version__
+from .toml_parser import add_package_to_pyproject
 from .utils import parse_pkg_string, pretty
 from .whatsonpypi import run_query
 
@@ -45,12 +46,39 @@ from .whatsonpypi import run_query
     help="Show release history. Use positive number for most"
     " recent, negative for oldest. E.g. '--history -10' or '--history 10'",
 )
+@click.option(
+    "--add",
+    type=click.Path(file_okay=True, dir_okay=False, path_type=str),
+    required=False,
+    default=None,
+    help="Add package to the provided pyproject.toml. Defaults to ./pyproject.toml",
+)
+@click.option(
+    "--optional",
+    "optional_group",
+    required=False,
+    default=None,
+    help="Specify optional-dependencies group to add the package under.",
+)
+@click.option(
+    "--dev",
+    is_flag=True,
+    help="Add to the dev dependency group (e.g. [tool.uv.dependency-groups.dev]).",
+)
+@click.option(
+    "--extra",
+    help="Specify extras for the package (e.g. 'security' for requests[security]).",
+)
 def main(
     package: str,
     more: bool,
     docs: bool,
     page: bool,
     history: int | None,
+    add: str | None = None,
+    optional_group: str | None = None,
+    dev: bool = False,
+    extra: str | None = None,
 ) -> None:
     """
     A CLI tool to get package info from PyPI.
@@ -74,9 +102,20 @@ def main(
             page,
             history,
         )
+        if add:
+            # If --add is specified, add the package to pyproject.toml
+            add_package_to_pyproject(
+                file_path=add,
+                package=package_,
+                version=version or result.get("current_version"),
+                optional_group=optional_group,
+            )
+            click.echo(f"Package '{package_}' added to {add} successfully.")
+            return
         # output is not always expected and might be None sometimes.
         if result:
             pretty(result)
+
     except Exception as e:
         raise click.ClickException(str(e)) from e
 

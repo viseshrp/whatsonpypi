@@ -80,6 +80,14 @@ Options:
   -H, --history INTEGER  Show release history. Use positive number for most
                          recent, negative for oldest. E.g. '--history -10' or '
                          --history 10'
+  --add FILE             Add package to the provided pyproject.toml. Defaults to
+                         ./pyproject.toml
+  --optional TEXT        Specify optional-dependencies group to add the package
+                         under.
+  --dev                  Add to the dev dependency group (e.g.
+                         [tool.uv.dependency-groups.dev]).
+  --extra TEXT           Specify extras for the package (e.g. 'security' for
+                         requests[security]).
   -h, --help             Show this message and exit.
 
 ```
